@@ -25,9 +25,7 @@ interface DashboardContextValue {
 
 const DashboardContext = createContext<DashboardContextValue | null>(null)
 
-// BUG 5: All state lives in a single context value object. Every state update —
-// including typing one character in the search box — causes every context consumer
-// to re-render, even components that only care about sort or pagination state.
+
 export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [filters, setFilters] = useState<FilterState>({
     status: 'all',
